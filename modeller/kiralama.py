@@ -1,13 +1,12 @@
 """
-Kiralama ve Odeme sınıfları (iş kuralları).
-Sorumlu: 3. Üye
+Kiralama ve Odeme sınıflari.
 """
 
 from datetime import date
 
 
 def tarihe_cevir(deger, alan_adi):
-    """'YYYY-AA-GG' metnini veya date nesnesini date nesnesine çevirir."""
+    
     if isinstance(deger, date):
         return deger
     try:
@@ -17,7 +16,7 @@ def tarihe_cevir(deger, alan_adi):
 
 
 class Kiralama:
-    """Bir müşterinin bir yatı belirli tarihler arasında kiralaması."""
+    
 
     DURUMLAR = ["Aktif", "Tamamlandı", "İptal"]
     INDIRIM_GUN = 7        # bu kadar gün ve üzerinde indirim uygulanır
@@ -40,7 +39,7 @@ class Kiralama:
     def id(self):
         return self.__id
 
-    # ---------- musteri_id / yat_id / kaptan_id ----------
+    
     @property
     def musteri_id(self):
         return self.__musteri_id
@@ -69,7 +68,7 @@ class Kiralama:
     def kaptan_id(self, deger):
         self.__kaptan_id = deger   # None olabilir: kaptansız kiralama
 
-    # ---------- tarihler ----------
+   
     @property
     def baslangic(self):
         return self.__baslangic
@@ -92,7 +91,7 @@ class Kiralama:
             raise ValueError("Bitiş tarihi, başlangıç tarihinden sonra olmalıdır.")
         self.__bitis = deger
 
-    # ---------- kisi_sayisi / toplam_tutar / durum ----------
+   
     @property
     def kisi_sayisi(self):
         return self.__kisi_sayisi
@@ -125,12 +124,12 @@ class Kiralama:
             raise ValueError("Durum 'Aktif', 'Tamamlandı' veya 'İptal' olmalıdır.")
         self.__durum = deger
 
-    # ---------- iş kuralları ----------
+    
     def gun_sayisi(self):
         return (self.bitis - self.baslangic).days
 
     def tutar_hesapla(self, yat, kaptan=None):
-        """Yat ve (varsa) kaptan ücretinden toplam tutarı hesaplar ve kaydeder."""
+        
         if self.durum == "Aktif" and not yat.kiralanabilir_mi():
             raise ValueError(f"{yat.ad} yatı bakımda olduğu için kiralanamaz.")
         if self.kisi_sayisi > yat.kapasite:
@@ -146,12 +145,12 @@ class Kiralama:
         return self.toplam_tutar
 
     def cakisma_kontrol(self, diger_kiralamalar):
-        """Aynı yatın başka bir kiralamasıyla tarihler çakışıyorsa hata fırlatır."""
+       
         if self.durum == "İptal":
             return
         for diger in diger_kiralamalar:
             if self.id is not None and diger.id == self.id:
-                continue   # kendisiyle karşılaştırılmaz (güncelleme durumu)
+                continue   
             if diger.durum == "İptal":
                 continue
             if self.baslangic < diger.bitis and diger.baslangic < self.bitis:
@@ -174,18 +173,18 @@ class Kiralama:
         return "Bekliyor"
 
     def odeme_kabul_et(self, tutar, odenen):
-        """Yeni bir ödemenin alınıp alınamayacağını kontrol eder."""
+        
         if self.durum == "İptal":
             raise ValueError("İptal edilmiş kiralama için ödeme alınamaz.")
         kalan = self.kalan_tutar(odenen)
-        if tutar > kalan + 0.009:   # kuruş yuvarlama payı
-            # 1,234.50 -> 1.234,50 (Türkçe para biçimi)
+        if tutar > kalan + 0.009:   
+            
             metin = f"{kalan:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
             raise ValueError(f"Bu kiralama için kalan tutar {metin} ₺; daha fazlası alınamaz.")
 
 
 class Odeme:
-    """Bir kiralamaya yapılan ödeme (tahsilat)."""
+    
 
     YONTEMLER = ["Nakit", "Kredi Kartı", "Havale/EFT"]
 
