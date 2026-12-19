@@ -7,7 +7,7 @@ from datetime import date
 
 
 def tarihe_cevir(deger, alan_adi):
-    "
+    
     if isinstance(deger, date):
         return deger
     try:
