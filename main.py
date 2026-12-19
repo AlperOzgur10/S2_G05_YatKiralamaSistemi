@@ -1,6 +1,6 @@
 """
 Mavi Liman — Yat Kiralama Yönetim Sistemi
-Uygulamanın başlangıç noktası. PyCharm'da bu dosyaya sağ tıklayıp "Run 'main'" deyin.
+
 """
 
 import os
