@@ -1,6 +1,6 @@
 """
-Sözleşme testleri: model sınıflarının arayüz ve veri tabanı katmanının beklediği gibi
-davranıp davranmadığını DIŞARIDAN kontrol eder. Çalıştırma (kod/ klasöründe):
+Sözleşme testleri: model sınıflarının arayüz ve veri tabanı katmanının beklediğimiz gibi
+çalışıp çalışmadığını dışarıdan kontrol eder. Çalıştırma (kod/ klasöründe):
 
     python -m unittest discover testler -v
 """
