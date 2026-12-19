@@ -1,6 +1,5 @@
 """
-Kiralama ve Odeme sınıfları (iş kuralları).
-Sorumlu: 3. Üye
+Kiralama ve Odeme sınıflari.
 """
 
 from datetime import date
