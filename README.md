@@ -123,7 +123,7 @@ limanlar 1──N yatlar 1──N kiralamalar N──1 musteriler
 | `sunum.pptx` | Ders sunumu |
 | `commit_gecmisi.pdf` | GitHub Commits + Insights → Contributors çıktısı (teslim günü) |
 
-Zip adı: **`S2_20242452023_YatKiralamaSistemi.zip`** (depo adıyla aynı) (Türkçe karakter ve boşluk yok).
+Zip adı: **`S2_G05_YatKiralamaSistemi.zip`** (depo adıyla aynı) (Türkçe karakter ve boşluk yok).
 
 ## 8. Yapay Zekâ Kullanım Beyanı
 
